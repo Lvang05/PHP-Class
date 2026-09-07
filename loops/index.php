@@ -33,6 +33,57 @@ for($num = 1; $num <= 10; $num++)
 }
 echo $number2 . ' ' . $number1;
 
+$num1 = '<h3>';
+$num1 .= 100;
+$num1 .='</h3>';
+
+echo $num1;
+
+$i = 1;
+
+while($i<7){
+    echo "<h$i> Hello World </h$i>";
+    $i++;
+}
+
+$i = 6;
+
+while($i>0){
+    echo "<h$i> Hello World </h$i>";
+    $i--;
+}
+
+for($i=1;$i<7;$i++) {
+    echo "<h$i> Hello World </h$i>";
+}
+echo '<br /><br /><br /><br />';
+
+// D o u g   S m i t h
+// 0 1 2 3 4 5 6 7 8 9
+$Full_Name = "Doug Smith";
+
+$Position = strpos($Full_Name, ' ');
+echo $Position;
+
+echo '<br /><br /><br /><br />';
+
+$stuff = "My Stuff";
+
+echo '<h3>$stuff</h3>';
+
+echo '<br /><br /><br /><br />';
+
+echo strtoupper($Full_Name) . "<br />";
+echo strtolower($Full_Name). "<br />";
+echo $Full_Name. "<br />";
+
+echo '<br /><br /><br /><br />';
+$nameParts = explode('', $Full_Name);
+
+echo $nameParts(0). "<br /><br />";
+echo $nameParts(1);
+echo '<br /><br /><br /><br />';
+
 ?>
 
 <?php
