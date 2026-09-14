@@ -6,7 +6,7 @@ session_start();
 
 if (isset($_POST['question'])) {
     $question = $_POST['question'];
-    $_SESSION["PrevQuest"] = $question;
+
 } else {
     $question = "";
 }
@@ -48,6 +48,7 @@ if ($question == "") {
     $responses[19] = "Very doubtful";
 
     $answer = $responses[mt_rand(0, 19)];
+    $_SESSION["PrevQuest"] = $question;
 }
 ?>
 
