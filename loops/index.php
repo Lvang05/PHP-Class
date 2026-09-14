@@ -1,10 +1,13 @@
 <?php
 $currentPage = 'loops';
-include '../includes/header.php'
+include '../includes/header.php';
+session_start();
+
 ?>
 
 <h1>Loops</h1>
 <?php
+echo "Welcome, " . $_SESSION["username"];
 // display text
 echo "<p> Echo displays Text</p>";
 

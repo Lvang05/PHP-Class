@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/8ball.css">
 </head>
 <body>
 
@@ -35,6 +36,10 @@
             <a href="/loops/index.php" class="navlink <?= $currentPage === 'loops' ? 'active' : '' ?>" data-target="loops">
                 <svg viewBox="0 0 24 24" class="icon"><path d="M12 4V1L8 5l4 4V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>
                 <span>Loops</span>
+            </a>
+            <a href="/magic8ball/index.php" class="navlink <?= $currentPage === 'magic8ball' ? 'active' : '' ?>" data-target="magic8ball">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a6 6 0 0 1 6 6c0 1.5-.5 2.2-1.5 3.2S15 17 15 19h-2c0-2.5.7-3.3 1.8-4.4.8-.8 1.2-1.2 1.2-2.6a4 4 0 1 0-8 0h-2a6 6 0 0 1 6-6z"/></svg>
+                <span>Magic 8 Ball</span>
             </a>
             <a href="/countdown/index.php" class="navlink <?= $currentPage === 'countdown' ? 'active' : '' ?>" data-target="countdown">
                 <svg viewBox="0 0 24 24" class="icon"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 10.6 4.2 2.5-.8 1.3-5-3V7h1.6z"/></svg>
