@@ -284,8 +284,7 @@
 
             </tr>
             <?php
-            $con = mysqli_connect("localhost", "dbuser", "dbdev123");
-            mysqli_select_db($con, "phpclass");
+            include "../includes/db.php";
 
             $rs = mysqli_query($con, "select * from movieList");
 
