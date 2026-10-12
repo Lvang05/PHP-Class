@@ -1,4 +1,29 @@
-
+<?php
+$currentPage = 'countdown';
+// My variables
+$secPerMin = 60;
+$secPerHour = 60 * $secPerMin;
+$secPerDay = 24 * $secPerHour;
+$secPerYear = 365 * $secPerDay;
+// Current Times
+$now = time();
+// Burning Man Time 2033
+$burningMan = mktime(12, 0, 0, 8, 25, 2033);
+// Total Number of seconds between now and Burning Man
+$seconds = $burningMan - $now;
+// number of years
+$years = floor($seconds / $secPerYear);
+$seconds = $seconds - ($years * $secPerYear);
+// numbers of days
+$days = floor($seconds / $secPerDay);
+$seconds = $seconds - ($days * $secPerDay);
+// numbers of hours
+$hours = floor($seconds / $secPerHour);
+$seconds = $seconds - ($hours * $secPerHour);
+// numbers of minutes
+$min = floor($seconds / $secPerMin);
+$seconds = $seconds - ($min * $secPerMin);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,26 +37,17 @@
     <link rel="stylesheet" href="/css/8ball.css">
 </head>
 <body>
-
 <div class="noise"></div>
-
 <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
     <span></span><span></span><span></span>
 </button>
-
 <div class="shell">
-
-    <!-- Side navigation -->
     <aside class="sidenav" id="sidenav">
         <div class="brand">
             <span class="brand-mark">N</span>
             <span class="brand-text">NEXUS<em>OS</em></span>
         </div>
-
-        <?php include
-        "../includes/nav.php";
-        ?>
-
+        <?php include "../includes/nav.php"; ?>
         <div class="sidenav-footer">
             <div class="status-pill">
                 <span class="dot"></span>
@@ -46,54 +62,10 @@
             </div>
         </div>
     </aside>
-
-    <!-- Main content -->
     <main class="main">
-        <?php
-        $currentPage = 'countdown';
-        include '../includes/header.php'
-        ?>
-
-        <?php
-        // My variables
-        $secPerMin = 60;
-        $secPerHour =60 * $secPerMin;
-        $secPerDay = 24 * $secPerHour;
-        $secPerYear = 365 * $secPerDay;
-
-        // Current Times
-        $now = time();
-
-        // Burning Man Time 2033
-        $burningMan = mktime(12, 0, 0, 8, 25, 2033 );
-
-        //Total Number of seconds between now and Burning Man
-        $seconds = $burningMan - $now;
-
-        // number of years
-        $years = floor($seconds/$secPerYear);
-        $seconds = $seconds - ($years * $secPerYear);
-
-        // numbers of days
-        $days = floor($seconds/$secPerDay);
-        $seconds = $seconds - ($days * $secPerDay);
-
-        // numbers of hours
-        $hours = floor($seconds/ $secPerHour);
-        $seconds = $seconds - ($hours * $secPerHour);
-
-        // numbers of minutes
-        $min = floor($seconds / $secPerMin);
-        $seconds = $seconds - ($min * $secPerMin);
-
-        ?>
-
         <h1>Countdown</h1>
-
         <h3>Years <?=$years?> | Days <?=$days?> | Hours <?=$hours?> | Minutes <?=$min?> | Seconds <?=$seconds?> </h3>
-
-
     </main>
-
+</div>
 </body>
 </html>

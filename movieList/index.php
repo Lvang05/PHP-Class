@@ -1,3 +1,89 @@
+<?php
+$currentPage = 'movielist';
+
+// db connection
+include "../includes/db.php";
+
+// Check to see if the form submitted an action
+if(isset($_POST["action"])){
+
+    // check if the add movie button was clicked
+    if ($_POST["action"] == "add")
+    {
+        // Code
+        try {
+            // Get the movie title entered in the form
+            $movieTitle = $_POST["movie_title"];
+            // Get the movie rating entered in the form
+            $movieRating = $_POST["movie_rating"];
+            // Create the INSERT SQL statement
+            // The ? characters are placeholders for values we will add later
+            $sql = "INSERT INTO movieList (movieTitle,movieRating) 
+                    VALUES(?,?)";
+
+            // Prepare the SQL statement before sending values to the db;=
+            $stmt = mysqli_prepare($con, $sql);
+            // Bind the PHP variables to the ? placeholders
+            // "ss" means both values are strings
+            mysqli_stmt_bind_param(
+                    $stmt,
+                "ss",
+                $movieTitle,
+                $movieRating
+            );
+
+            // Execute the prepared INSERT statement
+            mysqli_stmt_execute($stmt);
+
+            // Redirect the user back to the movie list
+            header("location:index.php");
+
+            // stop running the rest of the php code after redirecting
+            exit;
+
+        }catch (mysqli_sql_exception $ex){
+            // Display the database error if something goes wrong
+            echo $ex;
+        }
+
+    }elseif($_POST["action"] == "remove"){
+        // Code to remove
+        try {
+            // Get the movie ID
+            $movieID = $_POST["movie_id"];
+
+            // Create the DELETE SQL statement
+            // The ? is a placeholder for the movieID
+            $sql = "DELETE FROM movieList
+                    WHERE movieID = ?";
+
+            // Prepare the sql statement
+            $stmt = mysqli_prepare($con, $sql);
+
+            //Bind the movie ID to the ? placeholder
+            mysqli_stmt_bind_param(
+                    $stmt,
+                "i",
+                $movieID
+            );
+
+            // Execute the prepared DELETE statement
+            mysqli_stmt_execute($stmt);
+
+            // Redirect the user back to movie list
+            header("location:index.php");
+
+            // Stop running the rest of the PHP after redirecting
+            exit;
+
+        }catch (mysqli_sql_exception $ex){
+            // Display the database error if something goes wrong
+            echo $ex;
+        }
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -247,17 +333,17 @@
     <!-- Main content -->
     <main class="main">
         <h3>My Movie List</h3>
-        <form action="" method="get">
+        <form action="" method="post">
             <div class="form-grid">
 
                 <div>
                     <label for="movie-title"> Movie Title</label>
-                    <input placeholder="Jaws" type="text" id="movie-title" name="movie-title" required>
+                    <input placeholder="Jaws" type="text" id="movie-title" name="movie_title" required>
                 </div>
 
                 <div>
                     <label for="movie-rating"> Movie Rating</label>
-                    <select name="movie-rating" id="movie-rating">
+                    <select name="movie_rating" id="movie-rating">
                         <option value="">Select a rating</option>
                         <option value="G">G</option>
                         <option value="PG">PG</option>
@@ -282,10 +368,10 @@
 
                 <th>Rating</th>
 
+                <th>Action</th>
+
             </tr>
             <?php
-            include "../includes/db.php";
-
             $rs = mysqli_query($con, "select * from movieList");
 
             while ($row = mysqli_fetch_array($rs)) {
@@ -297,6 +383,17 @@
                 echo "<td>$movieID</td>";
                 echo "<td>$movieTitle</td>";
                 echo "<td>$movieRating</td>";
+                echo "<td>
+                      <a class='edit-button' href='movieEdit.php?movie_id=$movieID'>    
+                      Edit      
+                      </a>
+                        
+                        <form action='' method='post'>
+                        <input type='hidden' name='movie_id' value=$movieID>
+                        <button type='submit' name='action' value='remove' class='remove-button'>Remove</button>
+                        </form>
+                        </td>
+                        ";
                 echo "</tr>";
             }
             ?>

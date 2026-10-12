@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +11,7 @@
     <link rel="stylesheet" href="/css/8ball.css">
 </head>
 <body>
+
 
 <div class="noise"></div>
 
@@ -29,7 +29,7 @@
         </div>
 
         <?php include
-            "nav.php";
+        "nav.php";
         ?>
 
         <div class="sidenav-footer">
