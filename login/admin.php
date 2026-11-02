@@ -1,5 +1,110 @@
 <?php
 $currentPage = 'admin';
+session_start();
+$err = '';
+
+$Username = '';
+$Password = '';
+$Password2 = '';
+$Email = '';
+$Role = '';
+
+if($_SESSION["roleID"] != 1) {
+    header("Location: index.php");
+    exit;
+}
+else{
+    include "../includes/db.php";
+
+    $roles = [];
+    $roleQuery = mysqli_query($con, "SELECT roleID, roleValue FROM role ORDER BY roleID");
+    if ($roleQuery) {
+        while ($row = mysqli_fetch_assoc($roleQuery)) {
+            $roles[] = $row;
+        }
+    }
+
+    if (isset($_POST['btnSubmit'])) {
+
+        if (!empty($_POST['username'])) {
+            $Username = trim($_POST['username']);
+            if (strlen($Username) < 5) {
+                $err = "Username must be at least 5 characters";
+            }
+        } else {
+            $err = "Username is Required";
+        }
+
+        if (!empty($_POST['password'])) {
+            $Password = $_POST['password'];
+            if (strlen($Password) < 5) {
+                $err = "Password must be at least 5 characters";
+            }
+        } else {
+            $err = "Password is Required";
+        }
+
+        if (!empty($_POST['password2'])) {
+            $Password2 = $_POST['password2'];
+        } else {
+            $err = "Please retype the password";
+        }
+
+        if (!empty($_POST['role'])) {
+            $Role = $_POST['role'];
+        } else {
+            $err = "Role is Required";
+        }
+
+        if (!empty($_POST['email'])) {
+            $Email = trim($_POST['email']);
+            $atPos = strpos($Email, '@');
+            $dotPos = strrpos($Email, '.');
+            if ($atPos === false || $dotPos === false || $dotPos < $atPos) {
+                $err = "Email must contain an @ and a period after the @";
+            }
+        } else {
+            $err = "Email is Required";
+        }
+
+        if ($err === '' && $Password !== $Password2) {
+            $err = "Passwords do not match";
+        }
+
+        if ($err === '') {
+
+            $hashedPWD = password_hash($Password, PASSWORD_DEFAULT);
+
+            $sql = "INSERT INTO memberLogin (memberName, memberEmail, memberPassword, roleID) 
+                VALUES(?,?,?,?)";
+            $stmt = mysqli_prepare($con, $sql);
+
+            if (!$stmt) {
+                $err = "Prepare failed: " . mysqli_error($con);
+            } else {
+                mysqli_stmt_bind_param(
+                    $stmt,
+                    "sssi",
+                    $Username,
+                    $Email,
+                    $hashedPWD,
+                    $Role
+                );
+
+                if (!mysqli_stmt_execute($stmt)) {
+                    $err = "Execute failed: " . mysqli_stmt_error($stmt);
+                } else {
+                    $Username = '';
+                    $Password = '';
+                    $Password2 = '';
+                    $Email = '';
+                    $Role = '';
+                    $err = "Member Added To Database";
+                }
+            }
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -81,6 +186,11 @@ $currentPage = 'admin';
         button:hover {
             background: #f1f5f9;
         }
+        #err {
+            color: red;
+            text-align: center;
+            margin: 12px 0;
+        }
     </style>
 </head>
 <body>
@@ -94,7 +204,7 @@ $currentPage = 'admin';
             <span class="brand-mark">N</span>
             <span class="brand-text">NEXUS<em>OS</em></span>
         </div>
-        <?php include "nav.php"; ?>
+        <?php include "../includes/nav.php"; ?>
         <div class="sidenav-footer">
             <div class="status-pill">
                 <span class="dot"></span>
@@ -116,37 +226,41 @@ $currentPage = 'admin';
 
             <div class="card">
                 <div class="card-header">Add New Member</div>
+                <h3 id="err"><?= $err ?></h3>
                 <form action="" method="post">
                     <table>
                         <tr>
                             <td>Username</td>
-                            <td><input type="text" name="username"></td>
+                            <td><input type="text" name="username" value="<?= $Username ?>"></td>
                         </tr>
                         <tr>
                             <td>Password</td>
-                            <td><input type="password" name="password"></td>
+                            <td><input type="password" name="password" value="<?= $Password ?>"></td>
                         </tr>
                         <tr>
                             <td>Retype Password</td>
-                            <td><input type="password" name="password2"></td>
+                            <td><input type="password" name="password2" value="<?= $Password2 ?>"></td>
                         </tr>
                         <tr>
                             <td>Role</td>
                             <td>
                                 <select name="role">
-                                    <option value="admin">Admin</option>
-                                    <option value="operator">Operator</option>
-                                    <option value="member">Member</option>
+                                    <option value="">Select a role</option>
+                                    <?php foreach ($roles as $roleRow): ?>
+                                        <option value="<?= $roleRow['roleID'] ?>" <?= $Role == $roleRow['roleID'] ? 'selected' : '' ?>>
+                                            <?= htmlspecialchars($roleRow['roleValue']) ?>
+                                        </option>
+                                    <?php endforeach; ?>
                                 </select>
                             </td>
                         </tr>
                         <tr>
                             <td>Email</td>
-                            <td><input type="email" name="email"></td>
+                            <td><input type="email" name="email" value="<?= $Email ?>"></td>
                         </tr>
                     </table>
                     <div class="button-row">
-                        <button type="submit">Create New User</button>
+                        <button type="submit" name="btnSubmit">Create New User</button>
                     </div>
                 </form>
             </div>

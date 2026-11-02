@@ -31,4 +31,8 @@
         <svg viewBox="0 0 24 24" class="icon"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-1 2H5v2h6v-2zm9.6-1.2-1.4-1.4-2.2 2.2-1.1-1.1-1.4 1.4 2.5 2.5 3.6-3.6z"/></svg>
         <span>Login</span>
     </a>
+    <a href="/marathon/public" class="navlink <?= $currentPage === 'marathon' ? 'active' : '' ?>" data-target="marathon">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-1 2H5v2h6v-2zm9.6-1.2-1.4-1.4-2.2 2.2-1.1-1.1-1.4 1.4 2.5 2.5 3.6-3.6z"/></svg>
+        <span>Marathon</span>
+    </a>
 </nav>

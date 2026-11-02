@@ -1,21 +1,47 @@
 <?php
+session_start();
+
 $currentPage = 'login';
 $msg = '';
 
-if (!empty($_POST['username'])) {
+if (!empty($_POST['email'])) {
     if (!empty($_POST['password'])) {
 
-        $username = $_POST['username'];
-        $password = $_POST['password'];
+        $Email = $_POST['email'];
+        $Password = $_POST['password'];
 
-        if ($username == 'admin' && $password == 'p@ss') {
-            header('Location: admin.php');
-        }else {
-            if ($username == 'member' && $password == 'p@ss') {
-                header('Location: member.php');
+        include "../includes/db.php";
+        $sql = mysqli_prepare($con, "SELECT memberPassword,roleID,memberID from memberLogin WHERE memberEmail = ?");
+        mysqli_stmt_bind_param($sql, "s", $Email);
+        mysqli_stmt_execute($sql);
+        $result = mysqli_stmt_get_result($sql);
+        $row = mysqli_fetch_array($result);
+
+        if($row != null){
+            $DBPass = $row["memberPassword"];
+            $IsPasswordGood = password_verify($Password, $DBPass);
+
+            if($IsPasswordGood){
+                $_SESSION["roleID"] = $row['roleID'];
+                $_SESSION["UID"] = $row['memberID'];
+                if($row["roleID"] == 1){
+                    header("Location: admin.php");
+                    exit;
+
+                }else{
+                    header("Location: member.php");
+                    exit;
+                }
+
+            }else{
+                $msg = "Sorry, wrong username or password";
             }
-            $msg = 'Sorry Wrong username or Password';
+
+
+        }else{
+            $msg = "Email does not exist";
         }
+
     }
 }
 ?>
@@ -137,8 +163,8 @@ if (!empty($_POST['username'])) {
                 <h3 id='err'><?php echo $msg; ?></h3>
 
                 <form action="" method="post">
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username" placeholder="Enter username" required autofocus>
+                    <label for="username">Email</label>
+                    <input type="text" id="username" name="email" placeholder="Enter username" required autofocus>
 
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" placeholder="Enter password" required>
