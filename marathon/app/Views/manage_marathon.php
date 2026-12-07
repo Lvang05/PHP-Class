@@ -27,6 +27,51 @@
                     <h1>Manage Marathon <span class="wave">✳</span></h1>
                 </div>
             </div>
+            <div class="card">
+                <?php if (session()->getFlashdata('success')): ?>
+                    <div class="alert alert-success fade show">
+                        <?= esc(session()->getFlashdata('success'))?>
+                    </div>
+                <?php endif; ?>
+                <div class="alert alert-danger show">
+                    <?php foreach ((array) session()->getFlashdata('errors') as $error): ?>
+                    <span><?= esc($error) ?></span>
+                    <?php endforeach; ?>
+                </div>
+                <div class="card-header">
+                    <h2>All Races</h2>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Location</th>
+                            <th>Date & Time</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+
+                        <?php foreach($races as $race): ?>
+                            <tr>
+                                <td><?= esc($race['raceID']) ?></td>
+                                <td><?= esc($race['raceName']) ?></td>
+                                <td><?= esc($race['raceLocation']) ?></td>
+                                <td><?= esc($race['raceDatetime']) ?></td>
+                                <td><?= esc($race['raceDescription']) ?></td>
+                                <td>
+                                    <a href="<?= base_url('admin/race/edit/' . $race['raceID'])?>">Edit</a> |
+                                    <a href="<?= base_url('admin/race/delete/' . $race['raceID'])?>">Delete</a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
             <div class="admin-footnote">FOX CITIES RUN FEST © 2027 · STUDENT DEMONSTRATION PROJECT</div>
         </main>
     </div>

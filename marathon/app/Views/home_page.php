@@ -28,11 +28,8 @@
                 <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
             </ul>
             <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#loginModal">
-                    LOG IN
-                </button>
-                <a href="#registerModal" data-bs-toggle="modal" data-bs-target="#registerModal"
-                   class="btn btn-lime nav-register">REGISTER NOW <span aria-hidden="true">↗</span></a></div>
+                <a href="./login" class="btn btn-outline-light">LOG IN</a>
+                <a href="./register" class="btn btn-lime nav-register">REGISTER NOW <span aria-hidden="true">↗</span></a></div>
         </div>
     </div>
 </nav>
