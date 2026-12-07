@@ -34,7 +34,7 @@ class Api extends BaseController
 
         $Race = new Race();
         if($Race->hasAccess($ApiKey)){
-            $Race->add_runner($MemberID, $RaceID);
+            $Race->add_runner($RaceID, $MemberID);
             return $this->respondCreated(["message" => "Runner Added!"]);
         }
         return $this->failForbidden("Access Denied");
@@ -49,7 +49,7 @@ class Api extends BaseController
 
         $Race = new Race();
         if($Race->hasAccess($ApiKey)){
-            $Race->delete_runner($MemberID, $RaceID);
+            $Race->delete_runner($RaceID, $MemberID);
             return $this->respondCreated(["message" => "Runner Deleted!"]);
         }
         return $this->failForbidden("Access Denied");
